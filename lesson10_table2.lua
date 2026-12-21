@@ -58,3 +58,73 @@ print()
 for key in pairs(dic) do
 	print("键："..key)
 end
+
+print()
+
+--[[
+类
+lua 中没有类，没有面向对象的概念
+自己实现的类似 class 的类型其实本质上是表
+本节内容：如何声明所谓的“类”、如何声明“类的成员”、“.”和“:”、"self"关键字
+--]]
+
+-- 声明 “类”，本质是表
+CXK={
+	-- 变量声明
+	sex=true,
+	age=18,
+
+	Sing = function ( ) -- 方法声明的方式 1：在表里声明
+		print("全民制作人大家好！")
+	end,
+
+	Dance = function( )
+		--[[
+		在“类”（表）里面，如果要使用表中的成员，
+		应该使用 类名.成员 显示使用，否则使用的是新的公共变量
+		当悬浮成员时，可以看到前面有个 field，表示是字段
+		--]]
+		print("我喜欢跳舞！今年" .. CXK.age .. "岁了")
+	end,
+
+	Rap = function(self)
+		print("我的性别是:")
+		print(self.sex)
+	end
+}
+
+-- 变量也可以在表外新增加
+CXK.name = "坤坤"
+print(CXK.name)
+
+print()
+
+-- 方法声明的方式 2：在表外声明
+CXK.PlayBasketball = function(self)
+	print(self.name)
+	print("我喜欢打篮球！")
+end
+
+-- 方法声明的方式 3：在表外声明
+function  CXK.Introduce( )
+	print("我是坤坤！")
+end
+
+-- 方法调用
+CXK.Introduce()
+
+print()
+
+CXK.Sing()
+
+print()
+
+CXK.Dance()
+
+print()
+
+CXK:Rap()
+
+print()
+
+CXK.PlayBasketball(CXK)
