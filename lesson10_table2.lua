@@ -123,8 +123,78 @@ CXK.Dance()
 
 print()
 
+-- 冒号调用，表示将自己（调用对象）作为第一个参数传入方法
 CXK:Rap()
 
 print()
 
 CXK.PlayBasketball(CXK)
+
+print()
+
+--[[
+表的公共操作
+插入表、排序、移除、拼接
+]]
+
+-- 插入
+t1={{id=1,name="1号"},{id=2,name="2号"}}
+t2={id=3,name="3号"}
+
+-- 插入前
+print("插入前表t1的长度：",#t1)
+-- 插入后
+table.insert(t1,t2)
+print("插入后表t1的长度：",#t1)
+print(t1[3].name)
+
+print()
+
+-- 删除
+-- 如果只传入了一个参数，那么这个参数是要执行删除操作的表
+-- 此时会删除表最后一个参数
+print("删除前表t1的长度：",#t1)
+table.remove(t1)
+print("删除后表t1的长度：",#t1)
+print("表t1最后一个元素是：",t1[#t1].name)
+print()
+
+-- 第二种方式，能删除指定元素
+print("删除前表t1的长度：",#t1)
+table.remove(t1,2)
+print("删除后表t1的长度：",#t1)
+print()
+
+-- 排序
+-- 升序
+test1={9,5,2,7,6,7}
+print("排序前：")
+for k,v in pairs(test1) do
+	print(v)
+end
+table.sort( test1 )
+print("排序后：")
+for k,v in pairs(test1) do
+	print(v)
+end
+
+-- 降序
+-- 第二个参数是一个方法
+-- 如果返回值为 true 表示 a 要排在 b 前面
+-- 如果返回值为 false 表示 b 要排在 a 前面
+table.sort( test1, function(a,b)
+	if a>b then
+		return true
+	end
+end )
+print("降序排序后：")
+for k,v in pairs(test1) do
+	print(v)
+end
+print()
+
+-- 拼接
+-- 只能拼接 string，number
+test2 ={"鸡你太美","520","ikun",666}
+str=table.concat( test2, ";")
+print(str)
