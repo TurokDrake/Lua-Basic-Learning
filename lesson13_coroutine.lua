@@ -29,6 +29,7 @@ print(type(co2))
 print()
 
 -- 二、协程的运行
+print("-----协程的运行-----")
 -- 方式 1：对应使用 coroutine.create(方法)
 -- coroutine.resume(thread)
 coroutine.resume(co1)
@@ -40,6 +41,7 @@ co2()
 print()
 
 -- 三、协程的挂起
+print("-----协程的挂起-----")
 function Routine3()
 	local i =0
 	while true do
@@ -47,7 +49,7 @@ function Routine3()
 		i=i+1
 		-- 查看协程状态
 		print(coroutine.status(co3))
-		print(coroutine.running())
+		print(coroutine.running()) -- coroutine.running()第一个返回值是正在运行的线程，第二个返回值是一个布尔值，表示这个线程是否是主线程
 		-- 使用 coroutine.yield()挂起
 		coroutine.yield(i,"鸡你太美")
 	end
@@ -79,7 +81,7 @@ print()
 -- 四、协程的状态
 --[[
 获取协程的状态：coroutine.status(协程) ps: 不能用 function 作为参数
-协程的状态有：dead, running, suspended
+协程的状态有：dead, running, suspended, normal --> 激活了但是不在运行
 也可以使用 coroutine.running(thread) 获取状态
 ]]
 
